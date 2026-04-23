@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+	<head>
+		<meta charset="UTF-8">
+		<title>Generador de Hash</title>
+
+		<style>
+
+		body{
+			font-family: Arial;
+			background:#0f172a;
+			color:white;
+			display:flex;
+			justify-content:center;
+			align-items:center;
+			height:100vh;
+		}
+
+		.container{
+			background:#1e293b;
+			padding:40px;
+			border-radius:10px;
+			width:400px;
+		}
+
+		input{
+			width:100%;
+			padding:10px;
+			margin-top:10px;
+		}
+
+		button{
+			margin-top:20px;
+			padding:10px;
+			width:100%;
+			background:#22c55e;
+			border:none;
+			color:white;
+			font-size:16px;
+		}
+
+		.resultado{
+			margin-top:20px;
+			word-break:break-all;
+			background:#020617;
+			padding:10px;
+		}
+
+		</style>
+
+	</head>
+
+		<body>
+
+		<div class="container">
+
+		<h2>Generar Hash USUARIO SIAD</h2>
+
+		<form method="POST" action="">
+
+		<label>Contraseña</label>
+		<input type="password" name="password" required>
+
+		<button type="submit">Generar Hash</button>
+
+		</form>
+
+		<?php
+
+		if(isset($_POST['password'])){
+
+		$password = $_POST['password'];
+
+		$hash = password_hash($password, PASSWORD_DEFAULT);
+
+		echo "<div class='resultado'>";
+		echo "<b>Hash generado:</b><br><br>";
+		echo $hash;
+		echo "</div>";
+
+		}
+
+		?>
+
+		</div>
+
+	</body>
+</html>
